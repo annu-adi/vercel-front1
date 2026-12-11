@@ -11,6 +11,11 @@ app.use(express.json());
 //app.use("/api/v1/user", userRouter);
 app.use("/api/payment", paymentRouter);
 
+app.use(cors({
+    origin:["https://vercel-frontendx.vercel.app"],
+    methods: ["GET", "POST", "PUT","DELETE"],
+    credentials:true
+}))
 
 
 
