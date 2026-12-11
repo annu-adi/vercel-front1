@@ -21,7 +21,7 @@ app.use(cors({
 
 // Local MongoDB connection (ya apna MongoDB Atlas URI dalein)
 const connection=()=>{
-    mongoose.connect('mongodb+srv://rashmi:rashmi123@cluster0.pszpa.mongodb.net/employees?retryWrites=true&w=majority&appName=Cluster0').then(()=>{
+    mongoose.connect('mongodb://rashmi:rashmi123@cluster0-shard-00-00.pszpa.mongodb.net:27017,cluster0-shard-00-01.pszpa.mongodb.net:27017,cluster0-shard-00-02.pszpa.mongodb.net:27017/?ssl=true&replicaSet=atlas-cfodzj-shard-0&authSource=admin').then(()=>{
         console.log("Db Connected");
 
     }).catch((error)=>{
