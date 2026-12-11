@@ -20,7 +20,7 @@ app.use(cors({
 
 
 // Local MongoDB connection (ya apna MongoDB Atlas URI dalein)
-mongoose.connect('mongodb://127.0.0.1:27017/hospitalDB')
+mongoose.connect(''mongodb+srv://rashmi:rashmi123@cluster0.pszpa.mongodb.net/hospitaldb?appName=Cluster0'hospitalDB')
   .then(() => console.log('MongoDB Connected'))
   .catch(err => console.log(err));
 
