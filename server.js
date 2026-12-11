@@ -20,9 +20,16 @@ app.use(cors({
 
 
 // Local MongoDB connection (ya apna MongoDB Atlas URI dalein)
-mongoose.connect('mongodb+srv://rashmi:rashmi123@cluster0.pszpa.mongodb.net/hospitaldb?appName=Cluster0')
-  .then(() => console.log('MongoDB Connected'))
-  .catch(err => console.log(err));
+const connection=()=>{
+    mongoose.connect('mongodb+srv://rashmi:rashmi123@cluster0.pszpa.mongodb.net/employees?retryWrites=true&w=majority&appName=Cluster0').then(()=>{
+        console.log("Db Connected");
+
+    }).catch((error)=>{
+       console.log(error);
+    })
+    
+}
+connection();
 
 // 1. Saare appointments lane ke liye (GET)
 app.get('/api/appointments', async (req, res) => {
